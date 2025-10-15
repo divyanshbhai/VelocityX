@@ -17,6 +17,31 @@ import 'package:flutter/material.dart';
 /// 
 /// VxTextTheme can be wrapped around MaterialApp to change the default text style
 /// for all VxTextBuilder widgets in the application.
+/// 
+/// ## Usage
+/// 
+/// ```dart
+/// VxTextTheme(
+///   defaultTextStyle: TextStyle(
+///     fontSize: 16,
+///     color: Colors.blue,
+///     fontWeight: FontWeight.w500,
+///   ),
+///   child: MaterialApp(
+///     home: MyHomePage(),
+///   ),
+/// )
+/// ```
+/// 
+/// ## Priority Order
+/// 
+/// VxTextBuilder will apply styles in the following priority order:
+/// 1. Explicit styles set on VxTextBuilder (highest priority)
+/// 2. Theme styles from Material Design
+/// 3. VxTextTheme default style
+/// 4. VxTextBuilder default style (lowest priority)
+/// 
+/// This allows for flexible theming while still permitting individual customization.
 class VxTextTheme extends InheritedWidget {
   const VxTextTheme({
     Key? key,
@@ -27,7 +52,17 @@ class VxTextTheme extends InheritedWidget {
   /// The default text style to be applied to VxTextBuilder widgets
   final TextStyle defaultTextStyle;
 
-  /// Retrieves the nearest VxTextTheme from the widget tree
+  /// Retrieves the nearest VxTextTheme from the widget tree.
+  /// 
+  /// Returns null if no VxTextTheme is found in the widget tree.
+  /// 
+  /// Example:
+  /// ```dart
+  /// final theme = VxTextTheme.of(context);
+  /// if (theme != null) {
+  ///   // Use theme.defaultTextStyle
+  /// }
+  /// ```
   static VxTextTheme? of(BuildContext context) {
     return context.dependOnInheritedWidgetOfExactType<VxTextTheme>();
   }
